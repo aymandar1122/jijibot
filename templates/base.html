@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JiJiBot - AI-Powered Document Vault & Private Chat Assistant</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Footzy AI-powered footfall analytics platform provides real-time people counting, customer behavior insights, and retail intelligence for businesses. Increase conversions by up to 40%.">
+    <meta name="keywords"
+        content="footfall analytics, people counting, retail analytics, customer counting, AI analytics, store optimization, retail intelligence">
+    <meta name="author" content="TechReFi">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Footzy - AI Powered Footfall Analytics">
+    <meta property="og:description"
+        content="Transform your retail business with AI-powered footfall analytics. Real-time insights, increased conversions.">
+    <meta property="og:image" content="{{ url_for('static', filename='images/og-image.jpg') }}">
+    <meta property="og:url" content="https://footzy.techrefi.com">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Footzy">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Footzy - AI Powered Footfall Analytics">
+    <meta name="twitter:description"
+        content="AI-powered footfall analytics for retail intelligence and customer insights.">
+    <meta name="twitter:image" content="{{ url_for('static', filename='images/twitter-card.jpg') }}">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://footzy.techrefi.com">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Footzy",
+        "description": "AI-powered footfall analytics platform for retail businesses",
+        "brand": {
+            "@type": "Brand",
+            "name": "TechReFi"
+        },
+        "offers": {
+            "@type": "AggregateOffer",
+            "offerCount": "3",
+            "lowPrice": "79",
+            "highPrice": "299",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "TechReFi",
+        "url": "https://www.techrefi.com",
+        "logo": "https://techrefi.com/logo.png",
+        "sameAs": [
+            "https://www.facebook.com/share/16eyh1abVD/",
+            "https://www.linkedin.com/company/techrefi",
+            "https://www.instagram.com/techrefi_/"
+        ]
+    }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-purple" href="/">JiJiBot</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#industries">Industries</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#how-it-works">How it works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#benefits">Benefits</a>
+                    </li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <a href="#" class="btn btn-primary">Buy Now</a>
+                    <a href="https://www.techrefi.com" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-outline-primary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Splash Screen -->
+    <div class="splash-screen position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+        id="splash-screen">
+        <div class="splash-content text-center text-white">
+            <div class="spinner-border mb-3" role="status"></div>
+            <h2 class="splash-title mb-2">JiJiBot</h2>
+            <p class="splash-tagline">AI-Powered Document Vault</p>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero bg-light-purple py-5">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <!-- LEFT CONTENT -->
+                    <div class="col-lg-6">
+                        <p class="text-danger fw-bold text-uppercase small mb-2">AI-Powered Document Vault</p>
+
+                        <h1 class="hero-title mb-3">
+                            Organize Smarter.<br>
+                            <span class="subline">Chat Smarter. Store Smarter.</span>
+                        </h1>
+
+                        <p class="lead text-danger fw-semibold mb-2">
+                            JiJiBot is your personal AI-powered document vault.
+                        </p>
+
+                        <p class="mb-4">
+                            Create smart repositories, upload files,
+                            and get instant answers from your own data — all in one secure space.
+                        </p>
+
+                        <a href="#get-started" class="btn btn-primary btn-lg">Get Started</a>
+                    </div>
+
+                    <!-- RIGHT IMAGE -->
+                    <div class="col-lg-6">
+                        <div class="position-relative">
+                            <img src="{{ url_for('static', filename='images/home.png') }}"
+                                alt="JiJiBot Document Dashboard" class="img-fluid position-relative z-1 hero-img">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!-- AI Document Intelligence Section -->
+        <section class="py-5 bg-white">
+            <div class="container">
+                <div class="row align-items-center">
+
+                    <div class="col-lg-6">
+                        <h2 class="display-5 fw-bold mb-4">All your important files organized, searchable, and secure.
+                        </h2>
+
+                        <p class="mb-4">
+
+                            Create smart repositories to organize your documents by category, project, or purpose.
+                            JiJiBot reads and understands the content inside your documents —
+                            helping you find exactly what you need without digging through random PDFs.
+                        </p>
+
+                        <a href="#" class="btn btn-primary">Get Started</a>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <img src="{{ url_for('static', filename='images/files.png') }}"
+                            alt="JiJiBot Document Intelligence Mockup" class="img-fluid rounded shadow">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Stats Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="stat-number display-4 fw-bold text-primary">Private</div>
+                        <div class="stat-label fs-5">Encrypted Storage</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-number display-4 fw-bold text-primary">Instant</div>
+                        <div class="stat-label fs-5">Answers From Your Files</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-number display-4 fw-bold text-primary">Flexible</div>
+                        <div class="stat-label fs-5">Smart Repositories</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="py-5 bg-light">
+            <div class="container text-center">
+                <h2 class="display-5 fw-bold mb-4">See JiJiBot in Action</h2>
+                <p class="lead mb-5">Watch how JiJiBot reads your files and answers questions instantly — no manual
+                    searching required.</p>
+                <div class="ratio ratio-16x9">
+                    <video class="rounded shadow  custom-video" autoplay muted loop playsinline
+                        poster="{{ url_for('static', filename='images/video-poster.jpg') }}">
+                        <source src="{{ url_for('static', filename='videos/jijibot-demo.mp4') }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industries Section -->
+        <section id="industries" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center display-5 fw-bold mb-3">Built For Every Team</h2>
+                <p class="text-center lead mb-5">JiJiBot adapts to a wide range of use cases — whether legal, sales,
+                    education, or product teams.</p>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/Legalteam.png" alt="Legal" class="mb-3"
+                                    height="80">
+                                <h5 class="card-title">Legal Teams</h5>
+                                <p class="card-text"> Fast contract search, instant document summaries, and smart clause
+                                    discovery.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/sales.png" alt="Sale"
+                                    class="mb-3" height="80">
+                                <h5 class="card-title">Sales & Ops</h5>
+                                <p class="card-text"> Upload playbooks and pricing sheets, get instant customer answers,
+                                    and generate quick outreach summaries.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/product.png" alt="Product" class="mb-3" height="80">
+                                <h5 class="card-title">Product & Engineering</h5>
+                                <p class="card-text">Centralize product docs, search across versions effortlessly, and onboard teams faster with auto-summaries.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/education.png" alt="Education" class="mb-3"
+                                    height="80">
+                                <h5 class="card-title">Education</h5>
+                                <p class="card-text"> Upload papers for instant explanations, search across courses, and generate quick study guides.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/finance.png" alt="Finance"
+                                    class="mb-3" height="80">
+                                <h5 class="card-title">Finance & Ops</h5>
+                                <p class="card-text"> Centralize financial reports, extract figures instantly from PDFs, and maintain secure audit-ready access control.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <img src="/static/images/industries/hr.png" alt="HR" class="mb-3"
+                                    height="80">
+                                <h5 class="card-title">HR & People Ops</h5>
+                                <p class="card-text"> Store all HR policies in one place, answer employee questions instantly, and automate onboarding documents.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5 bg-white">
+            <div class="container">
+                <h2 class="text-center display-5 fw-bold mb-3">Features</h2>
+                <p class="text-center lead mb-5">Everything You Need to Organize, Search & Chat With Your Files</p>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/content.png') }}"
+                                    alt="Smart Repos" class="mb-3" height="80">
+                                <h5 class="card-title">Content-Aware Repositories</h5>
+                                <p class="card-text"> Create smart repositories that organize documents by meaning — projects, clients, or topics — automatically.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <div class="d-flex justify-content-center mb-3">
+                                    <!-- <img src="{{ url_for('static', filename='images/feature-multi-camera-1.png') }}"
+                                        alt="Multi Camera Support" height="80" class="me-2"> -->
+                                    <img src="{{ url_for('static', filename='images/secure.png') }}"
+                                        alt="Secure Storage" height="80">
+                                </div>
+                                <h5 class="card-title">Secure, Encrypted Storage</h5>
+                                <p class="card-text"> Your files stay private and encrypted. JiJiBot ensures your documents are accessible only to you and your team.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <div class="d-flex justify-content-center mb-3">
+                                    <!-- <img src="{{ url_for('static', filename='images/feature-analytics.png') }}"
+                                        alt="Real-Time Analytics" height="80" class="me-2"> -->
+                                    <img src="{{ url_for('static', filename='images/aichat.png') }}"
+                                        alt="AI Chat" height="80">
+                                </div>
+                                <h5 class="card-title">AI Chat Assistant</h5>
+                                <p class="card-text">Ask JiJiBot questions about your files — get concise answers, summaries, and references to the exact document lines.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/intelligent.png') }}"
+                                    alt="Intelligent Search" class="mb-3" height="80">
+                                <h5 class="card-title">Intelligent Search</h5>
+                                <p class="card-text"> Search inside documents (not just filenames). JiJiBot understands content, context, and synonyms.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/history.png') }}"
+                                    alt="History" class="mb-3" height="80">
+                                <h5 class="card-title">Versioned History & Audit</h5>
+                                <p class="card-text">Track changes, access history, and maintain audit trails for compliance and collaboration.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/privacy.png') }}"
+                                    alt="Privacy" class="mb-3" height="80">
+                                <h5 class="card-title">Privacy First</h5>
+                                <p class="card-text"> No ads, no data leaks — just your secure knowledge base powered by enterprise-grade encryption..</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/export.png') }}"
+                                    alt="Integrations" class="mb-3" height="80">
+                                <h5 class="card-title">Integrations & Exports</h5>
+                                <p class="card-text">
+                                    Connect to your existing tools and export summaries or snippets to Slack, email, or your CRM.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm feature-card">
+                            <div class="card-body text-center p-4">
+                                <img src="{{ url_for('static', filename='images/mobile.png') }}"
+                                    alt="Mobile Access" class="mb-3" height="80">
+                                <h5 class="card-title">Mobile Access</h5>
+                                <p class="card-text">
+                                     Browse and ask JiJiBot on-the-go with our mobile-friendly interface.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center display-5 fw-bold mb-3">How JiJiBot Works</h2>
+                <p class="text-center lead mb-2">Get Started in 4 Simple Steps</p>
+                <p class="text-center mb-5">Upload your files, create smart repositories, then ask JiJiBot — get answers in seconds.</p>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 bg-warning text-white text-center p-4 h-100">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <img src="{{ url_for('static', filename='images/doc.png') }}"
+                                        alt="Upload Documents" height="60">
+                                </div>
+                                <span class="badge bg-light text-primary rounded-circle p-2 mb-3">01</span>
+                                <h5 class="card-title">Upload Documents</h5>
+                                <p class="card-text text-white">Add PDFs, docs, and notes into your private JiJiBot vault.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 bg-secondary text-white text-center p-4 h-100">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <img src="{{ url_for('static', filename='images/index.png') }}"
+                                        alt="AI Processing" height="60">
+                                </div>
+                                <span class="badge bg-light text-black rounded-circle p-2 mb-3">02</span>
+                                <h5 class="card-title text-black">Index & Analyze</h5>
+                                <p class="card-text text-black">JiJiBot reads and indexes content, building a fast semantic search layer.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 bg-info text-white text-center p-4 h-100">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <img src="{{ url_for('static', filename='images/question.png') }}"
+                                        alt="Get Insights" height="60">
+                                </div>
+                                <span class="badge bg-light text-info rounded-circle p-2 mb-3">03</span>
+                                <h5 class="card-title">Ask Questions</h5>
+                                <p class="card-text">Chat with JiJiBot to get summaries, facts, and exact document references.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card border-0 bg-danger text-white text-center p-4 h-100">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <img src="{{ url_for('static', filename='images/acts.png') }}"
+                                        alt="Optimize & Grow" height="60">
+                                </div>
+                                <span class="badge bg-light text-success rounded-circle p-2 mb-3">04</span>
+                                <h5 class="card-title">Act & Share</h5>
+                                <p class="card-text text-white">Export answers, share snippets, or integrate insights into your workflow.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section id="benefits" class="py-5 bg-white">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="position-relative">
+                            <img src="{{ url_for('static', filename='images/benefit.png') }}" alt="Benefits Dashboard"
+                                class="img-fluid rounded shadow">
+                            <div
+                                class="position-absolute bottom-0 end-0 bg-white rounded shadow p-3 d-flex align-items-center">
+                                <span class="text-danger me-2">✓</span>
+                                <span class="fw-semibold">Built For Teams</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="display-5 fw-bold mb-3">Benefits</h2>
+                        <h3 class="h4 text-danger mb-3"> Turn Documents Into Action</h3>
+                        <p class="mb-4"> Reduce time spent searching, improve knowledge sharing, and keep sensitive data secure. 
+                    JiJiBot delivers instant value across the organization..</p>
+
+                        <div class="d-flex mb-3">
+                            <span class="text-danger me-3">✓</span>
+                            <div>Save hours of manual document searching</div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <span class="text-danger me-3">✓</span>
+                            <div>Instant access to team knowledge</div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <span class="text-danger me-3">✓</span>
+                            <div>Secure handling of sensitive company data</div>
+                        </div>
+                        <div class="d-flex">
+                            <span class="text-danger me-3">✓</span>
+                            <div>Boost productivity across your organization</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center display-5 fw-bold mb-5">Built With Real Teams — For Real Problems</h2>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card border-0 bg-white shadow-sm">
+                            <div class="card-body p-5 text-center">
+                                <blockquote class="blockquote mb-4">
+                                    <p class="fs-4 fst-italic">JiJiBot is being built in collaboration with real teams to solve everyday knowledge-access challenges. From reducing search time to delivering precise answers with references, our mission is simple — give teams the clarity and speed they’ve never had before.</p>
+                                </blockquote>
+                                <div class="mt-4">
+                                    <h5 class="mb-1">TechReFi Product Team</h5>
+                                    <p class="text-muted">AI Retail Intelligence Division</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-5 bg-danger text-white">
+            <div class="container">
+                <div class="row justify-content-center text-center">
+                    <div class="col-lg-8">
+                        <h2 class="display-5 fw-bold mb-4">Ready To Make Your Documents Useful?</h2>
+                        <p class="lead mb-4 text-white">
+                         Empower your team with fast, private, and intelligent document understanding. JiJiBot helps you organize knowledge, secure your data, and get instant answers without the chaos..
+                        </p>
+
+
+                        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-5">
+                            <a href="#" class="btn btn-light btn-lg px-4">Get Started</a>
+                            <a href="https://www.techrefi.com" class="btn btn-outline-light btn-lg px-4">Contact
+                                Sales</a>
+                        </div>
+
+                        <div class="row justify-content-center">
+                            <div class="col-md-10">
+                                <div class="row g-3">
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <span class="text-dark me-2">✓</span>
+                                            <span>Instant PDF & Doc support</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <span class="text-dark me-2">✓</span>
+                                            <span>Enterprise-grade encryption</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <span class="text-dark me-2">✓</span>
+                                            <span>Search & Chat in seconds</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-3">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <span class="text-dark me-2">✓</span>
+                                            <span>Role-based access controls</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="h4 mb-3">Footzy</h3>
+                    <p class="text-light">AI-powered footfall analytics transforming retail intelligence through
+                        advanced computer vision technology.</p>
+                </div>
+                <div class="col-lg-2">
+                    <h4 class="h5 mb-3">Product</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/#features" class="text-light text-decoration-none">Features</a></li>
+                        <li class="mb-2"><a href="/#how-it-works" class="text-light text-decoration-none">How It
+                                Works</a></li>
+                        <li class="mb-2"><a href="/pricing" class="text-light text-decoration-none">Pricing</a></li>
+                        <li><a href="/#industries" class="text-light text-decoration-none">Industries</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h4 class="h5 mb-3">Company</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="https://www.techrefi.com/#about"
+                                class="text-light text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="https://www.techrefi.com/contact/careers"
+                                class="text-light text-decoration-none">Careers</a></li>
+                        <li class="mb-2"><a href="https://www.techrefi.com/contact/blog"
+                                class="text-light text-decoration-none">Blog</a></li>
+                        <li><a href="https://www.techrefi.com/#team" class="text-light text-decoration-none">Our
+                                Team</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h4 class="h5 mb-3">Connect</h4>
+                    <div class="mb-3">
+                        <p class="mb-1">1st Floor, 69-B Main Blvd Gulberg,</p>
+                        <p class="mb-1">Block H Gulberg 2, Lahore</p>
+                        <p class="mb-1">Punjab, Pakistan</p>
+                        <p class="mb-1">Phone: <a href="tel:+923004692052" class="text-light">+92 300-4692052</a></p>
+                        <p>Email: <a href="mailto:contactus@techrefi.com" class="text-light">contactus@techrefi.com</a>
+                        </p>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/share/16eyh1abVD/" class="text-light"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/company/techrefi" class="text-light"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/techrefi_/" class="text-light"><i
+                                class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <p class="mb-2 mb-md-0">&copy; 2025 Footzy. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-light text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-light text-decoration-none">Terms of Service</a>
+                    <a href="#" class="text-light text-decoration-none">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <script>
+        // Hide splash screen after page load
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                document.getElementById('splash-screen').classList.add('d-none');
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>

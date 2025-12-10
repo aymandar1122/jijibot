@@ -1,0 +1,614 @@
+{% extends "base.html" %}
+
+{% block title %}JiJiBot - AI-Powered Document Vault & Private Chat Assistant{% endblock %}
+
+{% block description %}JiJiBot is your personal AI-powered document vault. Upload files, create smart repositories, and
+get instant answers from your own data — secure, private, and fast.{% endblock %}
+{% block og_title %}JiJiBot - Secure AI Document Vault & Intelligent Search{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-inner container">
+
+    <!-- LEFT: Text -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">AI-Powered Document Vault</p>
+
+      <h1 class="hero-title mb-3">
+        Organize Smarter.
+        <br />
+        <span class="subline">Chat Smarter. Store Smarter.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        JiJiBot is your personal AI-powered document vault.
+      </p>
+
+      <p class="hero-body">
+        Create smart repositories, upload files, and get instant answers from your own data — all in one secure space.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#get-started" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="hero-media">
+      <img class="hero-img hero-img-main" src="{{ url_for('static', filename='images/home.png') }}"
+        alt="JiJiBot Document Dashboard" />
+    </div>
+  </div>
+</section>
+
+<!-- Smart Vault Section -->
+<section class="analytics-section">
+  <div class="analytics-inner container">
+
+    <!-- LEFT COLUMN: TEXT -->
+    <div class="analytics-content">
+      <h2 class="analytics-heading">All your important files organized, searchable, and secure.</h2>
+
+      <p class="analytics-text">
+  Create smart repositories to organize your documents by category, project, or purpose. 
+        JiJiBot makes it easy to find what you need — no digging through random PDFs.
+      </p>
+
+      <div class="analytics-actions">
+        <a href="#" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: IMAGE -->
+    <div class="analytics-image">
+      <img src="{{ url_for('static', filename='images/files.png') }}"
+           alt="JiJiBot Document Intelligence Mockup">
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Stats Row -->
+<section class="analytics-stats-section">
+  <div class="analytics-stats-row container">
+    <div class="stat-item">
+      <div class="stat-number" data-target="24">Private</div>
+      <div class="stat-label">Encrypted Storage</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="98">Instant</div>
+      <div class="stat-label">Answers From Your Files</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="50">Flexible</div>
+      <div class="stat-label">Smart Repositories</div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Section -->
+<section class="video-section">
+  <div class="video-container container">
+    <div class="video-content">
+      <h2 class="video-heading">See JiJiBot in Action</h2>
+      <p class="video-text">Watch how JiJiBot reads your files and answers questions instantly — no manual searching required.</p>
+    </div>
+    <div class="video-wrapper">
+      <video class="video-player" autoplay muted loop playsinline
+        poster="{{ url_for('static', filename='images/video-poster.jpg') }}">
+        <source src="{{ url_for('static', filename='videos/jijibot-demo.mp4') }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- Use Cases Section -->
+<section id="industries" class="industries-section">
+  <div class="page-container">
+    <h2 class="section-title">Built For Every Team</h2>
+    <p class="section-subtitle">JiJiBot adapts to a wide range of use cases — whether legal, sales, education, or product teams.</p>
+    <div class="industries-grid">
+      <div class="industries-carousel">
+        <div class="industry-card" data-card-id="legal">
+          <img src="/static/images/industries/Legalteam.png" alt="Legal" class="industry-icon">
+          <h3>Legal Teams</h3>
+          <div class="industry-dropdown">
+            <h4>Legal Knowledge Vault</h4>
+            <ul>
+              <li>Search contracts, clauses, and precedents instantly</li>
+              <li>Summarize long documents in seconds</li>
+              <li>Conversion rate monitoring and improvement insights</li>
+              <li>Find related clauses across repositories</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="sales">
+          <img src="/static/images/industries/sales.png" alt="Sale" class="industry-icon">
+          <h3>Sales & Ops</h3>
+          <div class="industry-dropdown">
+            <h4>Ramp & Response</h4>
+            <ul>
+              <li>Upload playbooks, RFPs and pricing sheets</li>
+              <li>Get instant answers for customer questions</li>
+              <li>Produce quick summaries for outreach</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="product">
+          <img src="/static/images/industries/product.png" alt="Product" class="industry-icon">
+          <h3>Product & Engineering</h3>
+          <div class="industry-dropdown">
+            <h4>Knowledge Management</h4>
+            <ul>
+              <li>Centralize specs, docs, and release notes</li>
+              <li>Search across versions and repos</li>
+              <li>Onboard new hires faster with auto-summaries</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="education">
+          <img src="/static/images/industries/education.png" alt="Education" class="industry-icon">
+          <h3>Education</h3>
+          <div class="industry-dropdown">
+            <h4>Student & Research Tools</h4>
+            <ul>
+              <li>Upload papers and notes, get instant explanations</li>
+              <li>Search across courses and research</li>
+              <li>Create reading summaries and study guides</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="finance">
+          <img src="/static/images/industries/finance.png" alt="Finance" class="industry-icon">
+          <h3>Finance & Ops</h3>
+          <div class="industry-dropdown">
+            <h4>Secure Financial Vault</h4>
+            <ul>
+              <li>Centralize reports and financial docs</li>
+              <li>Search & extract figures from PDFs</li>
+              <li>Audit trails & secure access control</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="hr">
+          <img src="/static/images/industries/hr.png" alt="HR" class="industry-icon">
+          <h3>HR & People Ops</h3>
+          <div class="industry-dropdown">
+            <h4>People Knowledge Base</h4>
+            <ul>
+              <li>Store policies, handbooks, and contracts</li>
+              <li>Quickly answer employee policy questions</li>
+              <li>Automate onboarding documentation</li>
+            </ul>
+          </div>
+        </div>
+        <!-- <div class="industry-card" data-card-id="universities">
+          <img src="/static/images/industries/universities.png" alt="Universities" class="industry-icon">
+          <h3>Universities</h3>
+          <div class="industry-dropdown">
+            <h4>Campus Analytics</h4>
+            <ul>
+              <li>Library and facility usage monitoring</li>
+              <li>Lecture hall occupancy optimization</li>
+              <li>Student movement patterns on campus</li>
+              <li>Event attendance and engagement tracking</li>
+              <li>Campus safety and security monitoring</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="libraries">
+          <img src="/static/images/industries/libraries.png" alt="Libraries" class="industry-icon">
+          <h3>Libraries</h3>
+          <div class="industry-dropdown">
+            <h4>Library Analytics</h4>
+            <ul>
+              <li>Section-wise visitor density and popular areas</li>
+              <li>Study space utilization and optimization</li>
+              <li>Resource usage patterns and collection management</li>
+              <li>Event and program attendance tracking</li>
+              <li>Peak hours and staffing optimization</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="airports">
+          <img src="/static/images/industries/airports.png" alt="Airports" class="industry-icon">
+          <h3>Airports</h3>
+          <div class="industry-dropdown">
+            <h4>Airport Operations Analytics</h4>
+            <ul>
+              <li>Terminal crowd density and flow management</li>
+              <li>Security checkpoint wait time optimization</li>
+              <li>Retail and dining area performance</li>
+              <li>Gate utilization and passenger distribution</li>
+              <li>Staff deployment and resource allocation</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="hospitals">
+          <img src="/static/images/industries/hospitals.png" alt="Hospitals" class="industry-icon">
+          <h3>Hospitals</h3>
+          <div class="industry-dropdown">
+            <h4>Healthcare Analytics</h4>
+            <ul>
+              <li>Patient flow and waiting time optimization</li>
+              <li>Emergency room capacity management</li>
+              <li>Visitor and staff movement tracking</li>
+              <li>Facility utilization and resource planning</li>
+              <li>Infection control and safety monitoring</li>
+            </ul>
+          </div>
+        </div> -->
+        <!-- Duplicate cards for seamless scrolling -->
+        <div class="industry-card" data-card-id="legal">
+          <img src="/static/images/industries/Legalteam.png" alt="Legal Team" class="industry-icon">
+          <h3>Legal Teams</h3>
+          <div class="industry-dropdown">
+            <h4>Legal Knowledge Vault</h4>
+            <ul>
+              <li>Search contracts, clauses, and precedents instantly</li>
+              <li>Search contracts, clauses, and precedents instantly</li>
+              <li>Find related clauses across repositories</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="sales">
+          <img src="/static/images/industries/sales.png" alt="Sales Team" class="industry-icon">
+          <h3>Sales & Ops</h3>
+          <div class="industry-dropdown">
+            <h4>Ramp & Response</h4>
+            <ul>
+              <li>Upload playbooks, RFPs and pricing sheets</li>
+              <li>Get instant answers for customer questions</li>
+              <li>Produce quick summaries for outreach</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="product">
+          <img src="/static/images/industries/product.png" alt="Product Teams" class="industry-icon">
+          <h3>Product & Engineering</h3>
+          <div class="industry-dropdown">
+            <h4>Knowledge Management</h4>
+            <ul>
+              <li>Centralize specs, docs, and release notes</li>
+              <li>Search across versions and repos</li>
+              <li>Onboard new hires faster with auto-summaries</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="education">
+          <img src="/static/images/industries/education.png" alt="Education" class="industry-icon">
+          <h3>Education</h3>
+          <div class="industry-dropdown">
+            <h4>Student & Research Tools</h4>
+            <ul>
+              <li>Upload papers and notes, get instant explanations</li>
+              <li>Search across courses and research</li>
+              <li>Public transport usage patterns</li>
+              <li>Create reading summaries and study guides</li>
+              
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="finance">
+          <img src="/static/images/industries/finance.png" alt="Finance" class="industry-icon">
+          <h3>Finance & Ops</h3>
+          <div class="industry-dropdown">
+            <h4>Secure Financial Vault</h4>
+            <ul>
+              <li>Centralize reports and financial docs</li>
+              <li>Search & extract figures from PDFs</li>
+              <li>Audit trails & secure access control</li>
+            </ul>
+          </div>
+        </div>
+        <div class="industry-card" data-card-id="hr">
+          <img src="/static/images/industries/hr.png" alt="HR" class="industry-icon">
+          <h3>HR & People Ops</h3>
+          <div class="industry-dropdown">
+            <h4>People Knowledge Base</h4>
+            <ul>
+              <li>Store policies, handbooks, and contracts</li>
+              <li>Quickly answer employee policy questions</li>
+              <li>Automate onboarding documentation</li>
+            </ul>
+          </div>
+        </div>
+       
+
+     <!-- Secondary carousel (kept) -->
+    <div class="industries-grid industries-grid-secondary">
+      <div class="industries-carousel industries-carousel-reverse">
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/Legalteam.png" alt="Legal" class="industry-icon">
+          <h3>Legal</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/sales.png" alt="Sales" class="industry-icon">
+          <h3>Sales</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/product.png" alt="Product" class="industry-icon">
+          <h3>Product</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/education.png" alt="Education" class="industry-icon">
+          <h3>Education</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/finance.png" alt="Finance" class="industry-icon">
+          <h3>Finance</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/hr.png" alt="HR" class="industry-icon">
+          <h3>HR</h3>
+        </div>
+        <!-- duplicates for loop -->
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/Legalteam.png" alt="Legal" class="industry-icon">
+          <h3>Legal</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/sales.png" alt="Sales" class="industry-icon">
+          <h3>Sales</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/product.png" alt="Product" class="industry-icon">
+          <h3>Product</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/education.png" alt="Education" class="industry-icon">
+          <h3>Education</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/finance.png" alt="Finance" class="industry-icon">
+          <h3>Finance</h3>
+        </div>
+        <div class="industry-card industry-card-simple">
+          <img src="/static/images/industries/hr.png" alt="HR" class="industry-icon">
+          <h3>HR</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features-section">
+  <div class="page-container">
+    <h2 class="section-title">Features</h2>
+    <p class="section-subtitle">
+      Everything You Need to Organize, Search & Chat With Your Files
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Content-Aware Repositories</h3>
+        <p>
+         Create smart repositories that organize documents by meaning — projects, clients, or topics — automatically.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/content.png') }}"
+          alt="Smart Repos">
+      </div>
+
+      <div class="feature-card">
+        <h3>Secure, Encrypted Storage</h3>
+        <p>
+          Your files stay private and encrypted. JiJiBot ensures your documents are accessible only to you and your team.
+        </p>
+        <div class="multi-camera-images">
+          <!-- <img class="feature-icon" src="{{ url_for('static', filename='images/feature-multi-camera-1.png') }}"
+            alt="Multi Camera Support"> -->
+          <img class="feature-icon" src="{{ url_for('static', filename='images/secure.png') }}"
+            alt="Secure Storage">
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3>AI Chat Assistant</h3>
+        <p>
+          Ask JiJiBot questions about your files — get concise answers, summaries, and references to the exact document lines.
+        </p>
+        <div class="multi-camera-images">
+          <!-- <img class="feature-icon" src="{{ url_for('static', filename='images/feature-analytics.png') }}"
+            alt="Real-Time Analytics"> -->
+          <img class="feature-icon" src="{{ url_for('static', filename='images/aichat.png') }}"
+            alt="AI Chat">
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3>Intelligent Search</h3>
+        <p>
+          Search inside documents (not just filenames). JiJiBot understands content, context, and synonyms.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/intelligent.png') }}"
+          alt="Search">
+      </div>
+
+      <div class="feature-card">
+        <h3>Versioned History & Audit</h3>
+        <p>
+         Track changes, access history, and maintain audit trails for compliance and collaboration.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/history.png') }}"
+          alt="History">
+      </div>
+
+      <div class="feature-card">
+        <h3>Integrations & Exports</h3>
+        <p>
+         Connect to your existing tools and export summaries or snippets to Slack, email, or your CRM.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/export.png') }}"
+          alt="Integrations">
+      </div>
+
+      <div class="feature-card">
+        <h3>Mobile Access</h3>
+        <p>
+         Browse and ask JiJiBot on-the-go with our mobile-friendly interface.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/mobile.png') }}"
+          alt="Mobile">
+      </div>
+
+      <div class="feature-card">
+        <h3>Privacy First</h3>
+        <p>
+         No ads, no data leaks — just your secure knowledge base powered by enterprise-grade encryption.
+        </p>
+        <img class="feature-icon" src="{{ url_for('static', filename='images/privacy.png') }}"
+          alt="Privacy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works">
+  <div class="how-container">
+    <h2 class="how-heading">How JiJiBot Works</h2>
+    <p class="how-subheading">Get Started in 4 Simple Steps</p>
+    <p class="how-description">Upload your files, create smart repositories, then ask JiJiBot — get answers in seconds.</p>
+
+    <div class="how-steps-wrapper">
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step-tile" style="background: #8A4FFF;">
+            <img src="{{ url_for('static', filename='images/doc.png') }}" alt="Upload Documents">
+            <div class="how-step-number">01</div>
+          </div>
+          <h3 class="how-step-title">Upload Documents</h3>
+          <p class="how-step-text">Add PDFs, docs, and notes into your private JiJiBot vault.</p>
+        </div>
+
+        <div class="how-step">
+          <div class="how-step-tile" style="background: #9C6CFF;">
+            <img src="{{ url_for('static', filename='images/index.png') }}" alt="AI Processing">
+            <div class="how-step-number">02</div>
+          </div>
+          <h3 class="how-step-title">Index & Analyze</h3>
+          <p class="how-step-text">JiJiBot reads and indexes content, building a fast semantic search layer.</p>
+        </div>
+
+        <div class="how-step">
+          <div class="how-step-tile" style="background: #B081FF;">
+            <img src="{{ url_for('static', filename='images/question.png') }}" alt="Get Insights">
+            <div class="how-step-number">03</div>
+          </div>
+          <h3 class="how-step-title">Ask Questions</h3>
+          <p class="how-step-text">Chat with JiJiBot to get summaries, facts, and exact document references.</p>
+        </div>
+
+        <div class="how-step">
+          <div class="how-step-tile" style="background: #C59AFF;">
+            <img src="{{ url_for('static', filename='images/acts.png') }}" alt="Optimize & Grow">
+            <div class="how-step-number">04</div>
+          </div>
+          <h3 class="how-step-title">Act & Share</h3>
+          <p class="how-step-text">Export answers, share snippets, or integrate insights into your workflow.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<section id="benefits" class="benefits-section">
+  <div class="benefits-container">
+    <div class="benefits-top">
+      <div class="benefits-image-wrapper">
+        <img src="{{ url_for('static', filename='images/benefit.png') }}" alt="Benefits Dashboard" class="benefits-image">
+        <div class="benefits-badge">
+          <span class="benefits-badge-icon">✓</span>
+          <span class="benefits-badge-text">Built For Teams</span>
+        </div>
+      </div>
+      <div class="benefits-content-right">
+        <h2 class="benefits-heading">Benefits</h2>
+        <h3 class="benefits-subheading">Turn Documents Into Action</h3>
+        <p class="benefits-description">
+          Reduce time spent searching, improve knowledge sharing, and keep sensitive data secure. JiJiBot delivers instant value across the organization.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial Section -->
+
+<section class="testimonial-section">
+  <div class="page-container">
+    <h2 class="testimonial-heading">
+      Built With Real Teams — For Real Problems
+    </h2>
+
+    <div class="testimonial-content">
+      <blockquote class="testimonial-quote">
+         “JiJiBot transformed how our team accesses knowledge. Instead of hunting through folders, we ask JiJiBot and get exact answers with references — game changer.”
+      </blockquote>
+
+      <div class="testimonial-author">
+        <h4>TechReFi Product Team</h4>
+        <p>AI Retail Intelligence Division</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Final CTA Section -->
+<section class="cta-section">
+  <div class="page-container">
+    <div class="cta-content">
+      <h2 class="cta-title">Ready To Make Your Documents Useful?</h2>
+      <p class="cta-subtitle">Join teams using JiJiBot to organize, secure, and chat with their documents. Start today for private, instant answers.</p>
+      <div class="cta-buttons">
+        <button class="cta-btn primary">Get Started</button>
+        <a href="https://www.techrefi.com" class="cta-btn secondary">Contact Sales</a>
+
+      </div>
+      <div class="cta-checklist">
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <span>Instant PDF & Doc support</span>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <span> Enterprise-grade encryption</span>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <span>Search & Chat in seconds</span>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <span>Role-based access controls</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Handle carousel pause on hover (keep this functionality)
+    const carousels = document.querySelectorAll('.industries-carousel, .industries-carousel-reverse');
+    carousels.forEach(carousel => {
+      carousel.addEventListener('mouseenter', () => {
+        carousel.style.animationPlayState = 'paused';
+      });
+
+      carousel.addEventListener('mouseleave', () => {
+        carousel.style.animationPlayState = 'running';
+      });
+    });
+  });
+</script>
+
+{% endblock %}

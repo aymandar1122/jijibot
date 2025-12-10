@@ -1,0 +1,21 @@
+# Feature Images Directory
+
+This directory contains images for the feature cards in the Features section.
+
+Expected images:
+- feature-ai-counting.png
+- feature-multi-camera-1.png
+- feature-analytics.png
+- feature-demographics.png
+- feature-conversion.png
+- feature-historical.png
+- feature-mobile-app.png
+- feature-privacy.png
+- feature-alerts.png
+- feature-analytics-2.png
+
+Each image should be:
+- Size: 120x120px minimum (for high-quality display)
+- Format: PNG with transparency support
+- Style: Clean, professional icons on transparent background
+- Theme: Consistent with the purple/light purple color scheme

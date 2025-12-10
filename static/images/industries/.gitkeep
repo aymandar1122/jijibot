@@ -1,0 +1,20 @@
+# Industry Images Directory
+
+This directory contains images for the industry cards in the carousel.
+
+Expected images:
+- retail-stores.png
+- shopping-malls.png
+- offices.png
+- smart-cities.png
+- food-establishments.png
+- supermarkets.png
+- universities.png
+- libraries.png
+- airports.png
+- hospitals.png
+
+Each image should be:
+- Size: 120x120px minimum
+- Format: PNG with transparency support
+- Style: Clean, professional icons representing each industry
